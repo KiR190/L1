@@ -31,10 +31,10 @@ func main() {
 
 	for i := 0; i < 10; i++ {
         wg.Add(1)
-        go func(k int) {
+        go func() {
             defer wg.Done()
-            data.Set(k, rand.IntN(100))
-        }(i)
+            data.Set(i, rand.IntN(100))
+        }()
     }
     
     wg.Wait()
