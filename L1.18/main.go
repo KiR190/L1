@@ -1,15 +1,3 @@
-/* L1.18. Конкурентный счётчик
-Ключевые моменты:
-·	При работе из нескольких горутин важно защитить доступ к переменной.
-·	Варианты:
-1.	sync.Mutex → Lock()/Unlock().
-2.	sync/atomic → atomic.AddInt64.
-Подсказка:
-·	Сделай структуру Counter с полем value int и mu sync.Mutex.
-·	Метод Inc() инкрементирует значение с защитой.
-·	Запусти много горутин, которые увеличивают счётчик.
-*/
-
 package main
 
 import (
@@ -22,12 +10,14 @@ type Counter struct {
 	value int
 }
 
+// Функция инкремент
 func (c *Counter) Inc() {
-	c.Lock() 
+	c.Lock()
+	defer c.Unlock()
 	c.value++
-	c.Unlock()
 }
 
+// Функция получения значения
 func (c *Counter) Get() int {
 	c.Lock()
 	defer c.Unlock()
